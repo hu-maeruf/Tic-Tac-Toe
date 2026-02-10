@@ -11,5 +11,11 @@ const Gameboard = ( function() {
       return false;
     }
   };
-  return {getBoard, placeMark};
+
+  const reset = () => {
+    for (let i = 0; i < gameboard.length; i++) {
+      gameboard[i] = "";
+    };
+  };
+  return {getBoard, placeMark, reset};
 })();
