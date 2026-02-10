@@ -32,7 +32,7 @@ const gameController = (function() {
     [0, 4, 8],
     [2, 4, 6]
   ]
-  
+
   const checkWin = function (board){
     for (let i = 0; i < winCondition.length; i++) {
       const condition = winCondition[i];
@@ -63,3 +63,21 @@ const gameController = (function() {
   }
   return { checkWin, checkTie }
 });
+
+const display = (function ( ) {
+  const container = document.querySelector(".container");
+
+  function screenDisplay() {
+    container.textContent = "";
+    
+    for (let i = 0; i < Gameboard.getBoard().length; i++) {
+      const box = document.createElement("div");
+      box.dataset.index = i;
+      box.textContent = Gameboard.getBoard()[i];
+      box.className = "box"; 
+      container.appendChild(box);
+    }
+  }
+ 
+  return {screenDisplay}
+})();
