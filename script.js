@@ -75,9 +75,29 @@ const display = (function ( ) {
       box.dataset.index = i;
       box.textContent = Gameboard.getBoard()[i];
       box.className = "box"; 
+      box.addEventListener("click", clickEvent);
       container.appendChild(box);
     }
   }
  
   return {screenDisplay}
 })();
+
+let currentPlayer = "X";
+
+function clickEvent(event){
+  const clickedBox =  Number(event.target.dataset.index);
+  if (Gameboard.placeMark(clickedBox, currentPlayer)) {
+    display.screenDisplay();
+    if(gameController().checkWin(Gameboard.getBoard())) {
+      return true;
+    } 
+    else if(gameController().checkTie(Gameboard.getBoard())) {
+      return true;
+    } else {
+      currentPlayer = (currentPlayer === "X") ? "O" : "X";
+    }
+  }
+};
+
+display.screenDisplay();
