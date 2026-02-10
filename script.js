@@ -84,16 +84,21 @@ const display = (function ( ) {
 })();
 
 let currentPlayer = "X";
+let flag = true;
 
 function clickEvent(event){
+  if (!flag) return;
+
   const clickedBox =  Number(event.target.dataset.index);
   if (Gameboard.placeMark(clickedBox, currentPlayer)) {
     display.screenDisplay();
     if(gameController().checkWin(Gameboard.getBoard())) {
-      return true;
+      flag = false;
+      return flag;
     } 
     else if(gameController().checkTie(Gameboard.getBoard())) {
-      return true;
+      flag = false;
+      return flag;
     } else {
       currentPlayer = (currentPlayer === "X") ? "O" : "X";
     }
