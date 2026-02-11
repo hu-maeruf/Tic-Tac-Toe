@@ -15,6 +15,7 @@ const Gameboard = ( function() {
   const reset = () => {
     for (let i = 0; i < gameboard.length; i++) {
       gameboard[i] = "";
+      display.screenDisplay();
     };
   };
   return {getBoard, placeMark, reset};
@@ -105,10 +106,37 @@ function clickEvent(event){
   }
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-  const dialog = document.getElementById("playerName");
-  const form = document.getElementById("nameForm");
+const dialog = document.getElementById("playerName");
+const form = document.getElementById("nameForm");
+const okButton = document.getElementById("okButton");
 
+document.addEventListener("DOMContentLoaded", () =>{
   dialog.showModal();
+});
+
+okButton.addEventListener("click", (event) => {
+  event.preventDefault();
+  Gameboard.reset();
+  const player1 = document.getElementById("player1").value;
+  const player2 = document.getElementById("player2").value;
+  const errorMessage = document.getElementById("errorMessage");
+
+  if (player1 === "" || player2 === "") {
+    errorMessage.style.display = "block";
+  } else {
+    errorMessage.style.display = "none";
+    dialog.close();
+  };
+});
+
+const start = document.getElementById("startGame");
+start.addEventListener("click", () =>{
+  form.reset();
+  dialog.showModal();
+});
+
+const restart = document.getElementById("restartGame");
+restart.addEventListener("click", () => {
+  Gameboard.reset();
 })
 display.screenDisplay();
