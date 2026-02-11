@@ -105,4 +105,10 @@ function clickEvent(event){
   }
 };
 
+document.addEventListener("DOMContentLoaded", () => {
+  const dialog = document.getElementById("playerName");
+  const form = document.getElementById("nameForm");
+
+  dialog.showModal();
+})
 display.screenDisplay();
